@@ -17,7 +17,8 @@ jobs:
           git -C /tmp/up rev-parse HEAD:pstack > /tmp/up_tree
       - name: Mirror into repo root
         run: |
-          rsync -a --delete --exclude='.git' --exclude='.github' --exclude='.upstream-tree' /tmp/up/pstack/ ./
+          rsync -a --delete --exclude='.git' --exclude='.github' --exclude='.upstream-tree' --exclude='README.md' --exclude='README.upstream.md' /tmp/up/pstack/ ./
+          cp /tmp/up/pstack/README.md README.upstream.md
           cp /tmp/up_tree .upstream-tree
       - name: Commit and push if changed
         run: |
